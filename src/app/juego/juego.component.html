@@ -1,0 +1,52 @@
+<div class="juego card-entrada animate-in">
+  <h2>
+    Ongi Etorri
+    {{ configuracion.nombre }}
+    {{ configuracion.apellido }}
+  </h2>
+
+  <p class="subtexto">
+    Adivina un número entre
+    <strong>0</strong> y
+    <strong>{{ configuracion.rangoMaximo - 1 }}</strong>
+  </p>
+
+  <p>Intentos restantes: <strong>{{ intentosRestantes }}</strong></p>
+
+  <div class="entrada-intento">
+    <label>
+      Tu número:
+      <input
+        type="number"
+        [(ngModel)]="intentoActual"
+        [disabled]="intentosRestantes === 0 || tipoResultado === 'ganado'"
+      />
+    </label>
+
+    <button
+      (click)="enviarIntento()"
+      [disabled]="intentoActual === null || intentosRestantes === 0 || tipoResultado === 'ganado'"
+    >
+      Enviar
+    </button>
+  </div>
+
+  <p
+    class="mensaje"
+    [ngClass]="{
+      ganado: tipoResultado === 'ganado',
+      perdido: tipoResultado === 'perdido',
+      caliente: tipoResultado === 'caliente',
+      templado: tipoResultado === 'templado',
+      frio: tipoResultado === 'frio',
+      pasado: tipoResultado === 'pasado',
+      shake: tipoResultado && tipoResultado !== 'ganado'
+    }"
+  >
+    {{ mensajeJuego }}
+  </p>
+
+  <button class="btn-secundario" (click)="jugarDeNuevo()">
+    🔄 Jugar de nuevo
+  </button>
+</div>

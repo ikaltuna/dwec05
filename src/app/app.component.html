@@ -1,0 +1,14 @@
+<div class="app-container">
+  <h1>Juego de Adivinación</h1>
+
+  <app-config-form
+    *ngIf="!juegoIniciado"
+    (configCompletada)="onConfigCompletada($event)"
+  ></app-config-form>
+
+  <app-juego
+    *ngIf="juegoIniciado && configuracion"
+    [configuracion]="configuracion!"
+    (reiniciar)="onReiniciar()"
+  ></app-juego>
+</div>

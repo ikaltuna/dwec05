@@ -1,0 +1,129 @@
+.juego {
+  margin-top: 15px;
+}
+
+.subtexto {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #4b5563;
+}
+
+.entrada-intento {
+  margin-top: 10px;
+}
+
+label {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+input {
+  margin-left: 5px;
+}
+
+button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #16a34a;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  margin-top: 15px;
+  background: #4b5563;
+}
+
+.mensaje {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.mensaje.ganado {
+  color: #16a34a;
+  animation: bounce 0.5s;
+}
+
+.mensaje.perdido {
+  color: #b91c1c;
+}
+
+.mensaje.caliente {
+  color: #ea580c;
+}
+
+.mensaje.templado {
+  color: #ca8a04;
+}
+
+.mensaje.frio {
+  color: #0ea5e9;
+}
+
+.mensaje.pasado {
+  color: #7c3aed;
+}
+
+.card-entrada {
+  border-radius: 10px;
+  padding: 15px;
+  background: #f9fafb;
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

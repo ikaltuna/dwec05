@@ -1,0 +1,69 @@
+<div class="formulario card-entrada animate-in">
+  <h2>Configuración del juego</h2>
+
+  <label>
+    Nombre:
+    <input
+      type="text"
+      [(ngModel)]="nombre"
+      (input)="validarFormulario()"
+      autocomplete="off"
+    />
+  </label>
+  <small
+    class="feedback"
+    [ngClass]="{ ok: esNombreValido, error: !esNombreValido }"
+  >
+    {{ feedbackNombre }}
+  </small>
+
+  <label>
+    Apellido:
+    <input
+      type="text"
+      [(ngModel)]="apellido"
+      (input)="validarFormulario()"
+      autocomplete="off"
+    />
+  </label>
+  <small
+    class="feedback"
+    [ngClass]="{ ok: esApellidoValido, error: !esApellidoValido }"
+  >
+    {{ feedbackApellido }}
+  </small>
+
+  <label>
+    Rango máximo (mínimo 4):
+    <input
+      type="number"
+      [(ngModel)]="rangoMaximo"
+      (input)="validarFormulario()"
+    />
+  </label>
+  <small
+    class="feedback"
+    [ngClass]="{ ok: esRangoValido, error: !esRangoValido }"
+  >
+    {{ feedbackRango }}
+  </small>
+
+  <label>
+    Número de intentos:
+    <input
+      type="number"
+      [(ngModel)]="intentosMaximos"
+      (input)="validarFormulario()"
+    />
+  </label>
+  <small
+    class="feedback"
+    [ngClass]="{ ok: esIntentosValido, error: !esIntentosValido }"
+  >
+    {{ feedbackIntentos }}
+  </small>
+
+  <button (click)="enviarConfiguracion()" [disabled]="!configValida">
+    ✅ Guardar configuración y jugar
+  </button>
+</div>
